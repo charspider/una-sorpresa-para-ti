@@ -1,0 +1,218 @@
+@font-face {
+  font-family: Cormorant;
+  src: url(fonts/cormorantgaramond.ttf);
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: GreatVibes;
+  src: url(fonts/greatvibes.ttf);
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(fonts/manrope.ttf);
+  font-weight: 700;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #210005;
+  color: #fff1d9;
+  text-align: center;
+  --gold: #f9d189;
+  --pad: max(16px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+}
+.telon, #brillos, .luces {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.telon {
+  background: radial-gradient(ellipse at center, #ac351626, #1a00042e 62%, #11000564),
+    url(terciopelo.webp) center / cover;
+  transition: filter .6s;
+}
+@media (orientation: portrait) {
+  .telon { inset: 50% auto auto 50%; width: 100dvh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
+}
+main { display: grid; position: relative; min-height: 100vh; min-height: 100svh; overflow: clip; }
+section {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: var(--pad) 0;
+}
+h1 {
+  margin: 0 0 min(5.5svh, 58px);
+  font: 600 min(9.8vw, 8.9svh, 88px)/1.07 Cormorant, Georgia, serif;
+  letter-spacing: -.038em;
+  text-shadow: 0 3px 14px #1500028c;
+}
+.dedicatoria {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .32em;
+  font: 400 min(16vw, 10.8svh, 108px)/1 GreatVibes, cursive;
+  color: var(--gold);
+  letter-spacing: normal;
+  margin-top: .03em;
+}
+.dedicatoria i {
+  position: relative;
+  width: 1.06em;
+  height: 1px;
+  margin-top: .08em;
+  background: linear-gradient(90deg, transparent, #eab768);
+}
+.dedicatoria i::after {
+  content: "";
+  position: absolute;
+  right: -.11em;
+  top: 50%;
+  transform: translateY(-50%);
+  width: .14em;
+  height: .19em;
+  background: #ffda8b;
+  clip-path: polygon(50% 0,62% 35%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 35%);
+}
+.dedicatoria i:last-child { transform: scaleX(-1) }
+button {
+  background: none;
+  padding: 0;
+  border: none;
+  font: 700 18px/1.3 Manrope, Arial, sans-serif;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  width: 1.32em;
+}
+#open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: min(6.7svh, 72px);
+  outline: 0;
+}
+.sobre {
+  width: min(83vw, 55svh, 558px);
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 20px 20px #110000ab) drop-shadow(0 5px 5px #1f000098);
+  transition: transform .45s ease;
+}
+.sobre img { width: 100%; aspect-ratio: 1.67; display: block }
+.boton, #back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  border-radius: 100px;
+  transition: transform .25s, filter .25s;
+}
+.boton {
+  min-height: 60px;
+  padding: 0 35px;
+  color: #470d0c;
+  border: 1px solid #fff0c2;
+  background: linear-gradient(112deg, #dda956, #ffdc97 28%, #ffe6ac 53%, #efbd6a 86%, #f8cb7a);
+  box-shadow: inset 0 0 0 3px #f6cc7d, inset 0 0 0 4px #aa68265e,
+    0 3px 0 #9e5925, 0 8px 26px #150100bc, 0 0 34px #ffae432c;
+}
+#open:focus-visible .boton, #back:focus-visible { outline: 2px solid #fff; outline-offset: 7px }
+@media (hover: hover) {
+  #open:hover .sobre { transform: rotate(-2deg) translateY(-5px) }
+  #open:hover .boton, #back:hover { filter: brightness(1.09); transform: translateY(-2px) }
+}
+#open:active .boton, #back:active { transform: translateY(2px) }
+#inicio { transition: opacity .4s, transform .55s; }
+.abierto #inicio { transition: opacity .4s, transform .55s, visibility .55s; opacity: 0; transform: scale(.93) translateY(5%); visibility: hidden }
+.abierto .telon { filter: brightness(.58) }
+#regalo {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5%) scale(.91);
+  transition: opacity .25s, transform .36s, visibility .36s;
+  gap: clamp(14px, 2.6svh, 26px);
+}
+.abierto #regalo {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity .6s .6s, transform .8s .55s cubic-bezier(.15,.7,.25,1);
+}
+.cartel {
+  outline: none;
+  width: auto;
+  height: min(120vw, 1152px, calc(100svh - 2 * var(--pad) - 84px));
+  box-shadow: 0 0 55px #ffce761c, 0 12px 42px #0e0000c9;
+}
+#back {
+  color: #ffe3b1;
+  font-size: 15px;
+  min-height: 46px;
+  padding: 0 24px;
+  border: 1px solid #ffd28487;
+  background: #2a0509ad;
+}
+.luces { opacity: 0; transition: opacity .32s; mix-blend-mode: screen }
+.abierto .luces { opacity: 1; transition-delay: .24s }
+.foco {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 4% 2.5% at 15% 0, white, #ffeab0 30%, transparent 98%),
+    radial-gradient(ellipse 19% 23% at 15% 0, #ffbf5fbf, #f8aa463b 34%, transparent 100%);
+}
+.foco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 180deg at 15% -1%, transparent 0 311deg, #ffcd8640 315deg,
+    #ffeab49c 323deg, #ffcd8961 328deg, #ffeab49c 339deg, #ffce874d 346deg, transparent 349deg);
+  mask-image: linear-gradient(black, transparent 93%);
+  filter: blur(7px);
+}
+.foco + .foco { transform: scaleX(-1) }
+.abierto .foco { animation: encender .5s .24s both }
+.abierto .foco + .foco { animation-delay: .44s }
+@keyframes encender { from { opacity: 0 } 36% { opacity: 1 } 65% { opacity: .78 } to { opacity: 1 } }
+#brillos i {
+  position: absolute;
+  background: #ffdc90;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px #ffb242b0;
+  animation: brillo 5s infinite alternate ease-in-out;
+}
+#brillos .estrella {
+  background: #ffe6aa;
+  clip-path: polygon(50% 0,56% 35%,64% 43%,100% 50%,64% 57%,56% 65%,50% 100%,44% 65%,36% 57%,0 50%,36% 43%,44% 35%);
+}
+@keyframes brillo { from { opacity: var(--op) } to { opacity: calc(var(--op) * .32) } }
+@media (max-width: 600px) {
+  h1 { margin-bottom: 6svh }
+  .dedicatoria { margin-top: .15em }
+  #open { gap: 7svh }
+  .boton { min-height: 56px; padding: 0 29px; font-size: 17px }
+}
+@media (max-height: 500px) {
+  .boton { min-height: 44px; font-size: 15px; padding: 0 22px }
+  #open { gap: 4svh }
+  h1 { margin-bottom: 3svh }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important; animation: none !important }
+  #brillos i { opacity: var(--op) }
+}
