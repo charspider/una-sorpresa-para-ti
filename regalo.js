@@ -8,6 +8,7 @@ function mostrarRegalo(abierto) {
   document.body.classList.toggle('abierto', abierto);
   inicio.inert = abierto;
   regalo.inert = !abierto;
+  celebrar(abierto);
   requestAnimationFrame(() => {
     (abierto ? cartel : abrir).focus({preventScroll: true});
   });
@@ -45,4 +46,73 @@ const estrellas = innerWidth > 680
   : [[15,11,10], [80,36,13], [8,64,10], [88,75,8], [29,87,9]];
 for (const [x,y,tam] of estrellas) {
   luz(x,y,tam,1,true);
+}
+
+// Dos ráfagas laterales. El tiempo real mantiene el ritmo en móviles lentos.
+const lienzo = document.querySelector('#fiesta');
+const movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)');
+let fotograma;
+function celebrar(abierto) {
+  cancelAnimationFrame(fotograma);
+  lienzo.width = 0;
+  if (!abierto || movimientoReducido.matches) return;
+  const ctx = lienzo.getContext('2d');
+  if (!ctx) return;
+  const ancho = lienzo.clientWidth;
+  const alto = lienzo.clientHeight;
+  const escala = Math.min(devicePixelRatio, 2);
+  lienzo.width = ancho * escala;
+  lienzo.height = alto * escala;
+  ctx.scale(escala, escala);
+  const colores = ['#ffcc55', '#ffe8a3', '#e53144', '#fff4da', '#ff5960', '#edaa2b'];
+  const azar = Math.random;
+  const piezas = Array.from({length: ancho < 600 ? 98 : 190}, (_, i) => ({
+    lado: i % 2,
+    demora: .52 + azar() * .34,
+    alcance: .06 + azar() ** 1.7 * .86,
+    altura: .54 + azar() * .63,
+    fase: azar() * 2 * Math.PI,
+    giro: 3 + azar() * 7,
+    tam: (ancho < 600 ? 3 : 4) + azar() * 4,
+    color: colores[Math.floor(azar() * colores.length)],
+    estrella: i % 8 === 0
+  }));
+  const inicioFiesta = performance.now();
+  function pintar(ahora) {
+    const tiempo = (ahora - inicioFiesta) / 1000;
+    ctx.clearRect(0, 0, ancho, alto);
+    if (tiempo > 3.6 || movimientoReducido.matches) {
+      lienzo.width = 0;
+      return;
+    }
+    for (const p of piezas) {
+      const t = tiempo - p.demora;
+      if (t <= 0) continue;
+      const giro = p.fase + t * p.giro;
+      const vuelo = 1 - Math.exp(-2.6 * t);
+      const x = ancho * (p.lado + (1 - 2 * p.lado) * p.alcance * vuelo) + 15 * Math.sin(giro);
+      const y = alto * (.86 - p.altura * (1 - Math.exp(-3.7 * t)) + .2 * t * t);
+      if (y > alto + 20) continue;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(giro);
+      ctx.globalAlpha = Math.min(1, (3.6 - tiempo) * 2) * (Math.abs(x / ancho - .5) < .24 ? .6 : 1);
+      ctx.fillStyle = p.color;
+      const s = p.tam;
+      if (p.estrella) {
+        ctx.beginPath();
+        for (let j = 0; j < 8; j++) {
+          const radio = j % 2 ? s * .37 : s * 1.7;
+          ctx.lineTo(radio * Math.cos(j * Math.PI / 4), radio * Math.sin(j * Math.PI / 4));
+        }
+        ctx.fill();
+      } else {
+        ctx.scale(.18 + .82 * Math.abs(Math.cos(giro * 1.4)), 1);
+        ctx.fillRect(-s / 2, -s, s, 2 * s);
+      }
+      ctx.restore();
+    }
+    fotograma = requestAnimationFrame(pintar);
+  }
+  fotograma = requestAnimationFrame(pintar);
 }

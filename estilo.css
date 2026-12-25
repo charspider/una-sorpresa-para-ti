@@ -216,3 +216,37 @@ button svg {
   *, *::before { transition: none !important; animation: none !important }
   #brillos i { opacity: var(--op) }
 }
+
+#fiesta {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .abierto .foco::before {
+    transform-origin: 15% 0;
+    animation: barrido 1.15s .24s both;
+  }
+  .abierto .foco + .foco::before { animation-delay: .44s }
+  @keyframes barrido {
+    from { transform: rotate(30deg) }
+    65% { transform: rotate(-8deg) }
+    to { transform: rotate(0) }
+  }
+  .abierto .sobre::after {
+    content: "";
+    position: absolute;
+    width: 76%;
+    aspect-ratio: 1;
+    top: 61%;
+    left: 50%;
+    background: radial-gradient(closest-side, #fffbe7, #ffdb86b3 22%, transparent 85%);
+    animation: destello .4s both;
+  }
+  @keyframes destello {
+    from { transform: translate(-50%, -50%) scale(.02) }
+    to { transform: translate(-50%, -50%) scale(1.7) }
+  }
+}
