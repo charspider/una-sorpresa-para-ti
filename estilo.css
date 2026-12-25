@@ -58,7 +58,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: .32em;
-  font: 400 min(16vw, 10.8svh, 108px)/1 GreatVibes, cursive;
+  font: 400 min(12.4vw, 10.8svh, 108px)/1 GreatVibes, cursive;
   color: var(--gold);
   letter-spacing: normal;
   margin-top: .03em;
