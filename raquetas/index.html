@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#280406">
+  <title>Otra aventura más juntos</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ab1431' d='M16 29C-14 8 9-5 16 8C23-5 46 8 16 29'/%3E%3C/svg%3E">
+  <link rel="preload" href="../sobre.webp" as="image">
+  <link rel="preload" href="../fonts/cormorantgaramond.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/greatvibes.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../estilo.css?v=3">
+  <style>
+    figure.cartel {
+      position: relative; margin: 0; overflow: hidden;
+      width: min(90vw, 560px, calc((100svh - 2 * var(--pad) - 84px) * .666667));
+      height: auto; aspect-ratio: 2 / 3;
+      container-type: inline-size;
+      border: 1px solid #d5ab6990;
+      background: #101117;
+    }
+    .cartel > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cartel::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, #0d101b36 0%, transparent 36%);
+    }
+    .mensaje {
+      position: absolute; z-index: 1; inset: 6.7% 4% auto; text-align: center;
+      color: #fff4e3; text-shadow: 0 2px 6px #000b, 0 0 22px #0008;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .mensaje h2 {
+      font: 400 8.3cqw/1.12 GreatVibes, cursive; color: #ffe0a2;
+      margin: 0 0 2.2cqw; letter-spacing: 0;
+    }
+    .mensaje .actividad {
+      font: 600 7.5cqw/1.04 Cormorant, Georgia, serif; margin: 0;
+    }
+    .mensaje .actividad span { display: block; }
+    .mensaje .caldo {
+      font: 700 3.6cqw/1.3 Manrope, Arial, sans-serif;
+      margin: 2.6cqw 0 0; color: #ffe7b9;
+    }
+  </style>
+  <script defer src="../regalo.js?v=3"></script>
+</head>
+<body>
+  <div class="telon" aria-hidden="true"></div>
+  <div class="luces" aria-hidden="true"><div class="foco"></div><div class="foco"></div></div>
+  <div id="brillos" aria-hidden="true"></div>
+  <main>
+    <section id="inicio" aria-labelledby="titular">
+      <h1 id="titular">Llegaste a tu
+        <span class="dedicatoria"><i></i>último regalo<i></i></span>
+      </h1>
+      <button id="open" type="button" aria-controls="regalo">
+        <span class="sobre"><img src="../sobre.webp" fetchpriority="high" alt=""></span>
+        <span class="boton">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.2" y="7.9" width="19.6" height="4.3" rx="1"/>
+            <path d="M4 12.3V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7.7M12 8v13M12 8C11 4 9.5 2.5 7.5 2.5a2.7 2.7 0 0 0 0 5.4M12 8c1-4 2.5-5.5 4.5-5.5a2.7 2.7 0 0 1 0 5.4"/>
+          </svg>
+          Abrir mi regalo
+        </span>
+      </button>
+    </section>
+    <section id="regalo" inert aria-label="Tu regalo">
+      <figure class="cartel" tabindex="-1" aria-labelledby="aventura-titulo">
+        <img src="raquetas.webp" width="800" height="1200" alt="Carlos e Iyana con raquetas de nieve y linternas frontales, juntos en la montaña bajo la luna." decoding="async">
+        <figcaption class="mensaje">
+          <h2 id="aventura-titulo">¡Otra aventura más juntos!</h2>
+          <p class="actividad"><span>Raquetas nocturnas</span><span>en Fuentes</span></p>
+          <p class="caldo">(con caldo incluido)</p>
+        </figcaption>
+      </figure>
+      <button id="back" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7"/></svg>
+        Volver a empezar
+      </button>
+    </section>
+  </main>
+  <canvas id="fiesta" aria-hidden="true"></canvas>
+</body>
+</html>
